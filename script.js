@@ -2,6 +2,21 @@ const sendBtn = document.getElementById("sendBtn");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const clearChatBtn = document.getElementById("clearChatBtn");
+
+// Format AI response into clean, readable text
+function formatAIResponse(text) {
+    return text
+        .replace(/\\([*#_`~])/g, "$1")
+        .replace(/\r\n/g, "\n")
+        .replace(/^#{1,6}\s*/gm, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/\*(.*?)\*/g, "$1")
+        .replace(/^\s*[-*]\s+/gm, "• ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+}
+
+// Save chat history
 function saveChatHistory() {
     const messages = Array.from(chatMessages.children).map(message => ({
         className: message.classList.contains("user-message")
@@ -16,6 +31,7 @@ function saveChatHistory() {
     );
 }
 
+// Load previous chat history
 function loadChatHistory() {
     const saved = localStorage.getItem("helpBridgeChatHistory");
 
@@ -47,6 +63,7 @@ function loadChatHistory() {
     }
 }
 
+// Send message to HelpBridge AI
 async function sendMessage() {
     const message = userInput.value.trim();
 
@@ -58,6 +75,7 @@ async function sendMessage() {
     const userMessage = document.createElement("div");
     userMessage.className = "user-message";
     userMessage.textContent = "You: " + message;
+
     chatMessages.appendChild(userMessage);
     saveChatHistory();
 
@@ -67,6 +85,7 @@ async function sendMessage() {
     const botMessage = document.createElement("div");
     botMessage.className = "bot-message";
     botMessage.textContent = "HelpBridge AI is thinking...";
+
     chatMessages.appendChild(botMessage);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -85,30 +104,41 @@ async function sendMessage() {
             throw new Error(data.error || "Server error");
         }
 
-        botMessage.textContent = "HelpBridge AI: " + data.reply;
+        botMessage.textContent =
+            "HelpBridge AI: " + formatAIResponse(data.reply);
+
         saveChatHistory();
 
     } catch (error) {
         botMessage.textContent =
-            "Unable to connect. Please check your server and try again.";
+            "HelpBridge AI: " + (error.message || "Something went wrong. Please try again.");
 
         console.error("Chat error:", error);
+
+        saveChatHistory();
 
     } finally {
         sendBtn.disabled = false;
         userInput.focus();
+        chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 }
 
+// Load chat when page opens
 loadChatHistory();
+
+// Send button
 sendBtn.addEventListener("click", sendMessage);
 
+// Enter key support
 userInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
     }
 });
+
+// Category prompts
 const categoryPrompts = [
     "I need help with my studies.",
     "I have a technology problem.",
@@ -118,14 +148,19 @@ const categoryPrompts = [
     "I want to learn something new."
 ];
 
+// Category card click events
 document.querySelectorAll(".card").forEach((card, index) => {
     card.style.cursor = "pointer";
 
     card.addEventListener("click", () => {
-        userInput.value = categoryPrompts[index];
-        userInput.focus();
+        if (categoryPrompts[index]) {
+            userInput.value = categoryPrompts[index];
+            userInput.focus();
+        }
     });
 });
+
+// Clear conversation
 clearChatBtn.addEventListener("click", () => {
     if (!confirm("Are you sure you want to clear the conversation?")) {
         return;
@@ -135,7 +170,8 @@ clearChatBtn.addEventListener("click", () => {
 
     const welcome = document.createElement("div");
     welcome.className = "bot-message";
-    welcome.textContent = "Hello! Welcome to HelpBridge AI. How can I help you today?";
+    welcome.textContent =
+        "Hello! Welcome to HelpBridge AI. How can I help you today?";
 
     chatMessages.appendChild(welcome);
 
