@@ -90,8 +90,8 @@ for (let attempt = 1; attempt <= 3; attempt++) {
     }
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`HelpBridge AI server running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`HelpBridge AI server running on port ${PORT}`);
 });
