@@ -62,7 +62,7 @@ HelpBridge AI is an AI-powered web application designed to help users solve ever
 
 7. Open your browser and visit:
 
-   `http://localhost:3000`
+   `https://helpbridge-ai-2026-production.up.railway.app/`
 
 ## 🔒 Security
 
