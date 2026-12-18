@@ -2,6 +2,7 @@ const sendBtn = document.getElementById("sendBtn");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const clearChatBtn = document.getElementById("clearChatBtn");
+let selectedCategory = "";
 
 // Format AI response into clean, readable text
 function formatAIResponse(text) {
@@ -67,6 +68,10 @@ function loadChatHistory() {
 async function sendMessage() {
     const message = userInput.value.trim();
 
+const messageForAI = selectedCategory
+    ? `Selected category: ${selectedCategory}\nUser question: ${message}`
+    : message;
+
     if (!message) {
         userInput.focus();
         return;
@@ -95,7 +100,7 @@ async function sendMessage() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message: messageForAI })
         });
 
         const data = await response.json();
@@ -137,7 +142,6 @@ userInput.addEventListener("keydown", function(event) {
         sendMessage();
     }
 });
-
 // Category prompts
 const categoryPrompts = [
     "I need help with my studies.",
@@ -148,15 +152,29 @@ const categoryPrompts = [
     "I want to learn something new."
 ];
 
-// Category card click events
-document.querySelectorAll(".card").forEach((card, index) => {
+// Interactive category cards
+const categoryCards = document.querySelectorAll(".card");
+
+categoryCards.forEach((card, index) => {
     card.style.cursor = "pointer";
 
     card.addEventListener("click", () => {
-        if (categoryPrompts[index]) {
-            userInput.value = categoryPrompts[index];
-            userInput.focus();
-        }
+
+        selectedCategory =
+            card.querySelector("h3").textContent.trim();
+
+        categoryCards.forEach(item => {
+            item.classList.remove("selected-category");
+        });
+
+        card.classList.add("selected-category");
+
+        userInput.value = categoryPrompts[index];
+
+        userInput.placeholder =
+            `Ask a question about ${selectedCategory}...`;
+
+        userInput.focus();
     });
 });
 

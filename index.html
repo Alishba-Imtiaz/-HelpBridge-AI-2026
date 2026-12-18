@@ -3,53 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HelpBridge AI</title>
+    <meta name="description" content="HelpBridge AI - Your everyday problem-solving assistant.">
+    <title>HelpBridge AI | Smart Everyday Assistant</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>HelpBridge AI</h1>
-        <p>Your Everyday Problem-Solving Assistant</p>
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <h1>HelpBridge AI</h1>
+                <p>Your Everyday Problem-Solving Assistant</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            AI Assistant
+        </div>
     </header>
 
-    <main>
+    <main class="container">
+
         <section class="welcome">
-            <h2>Welcome to HelpBridge AI</h2>
-            <p>How can we help you today?</p>
+            <span class="welcome-tag">YOUR PERSONAL AI ASSISTANT</span>
+            <h2>Every Problem Has a Solution.</h2>
+            <p>
+                Learn, explore, and solve everyday challenges with
+                intelligent step-by-step guidance.
+            </p>
         </section>
 
-        <section class="categories">
-            <div class="card">📚 Study & Education</div>
-            <div class="card">💻 Technology Support</div>
-            <div class="card">🚀 Career & Skills</div>
-            <div class="card">⏰ Time Management</div>
-            <div class="card">🌍 Daily Life Help</div>
-            <div class="card">💡 General Learning</div>
+        <section class="categories-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Categories</h2>
+                    <p>Choose a category to get started.</p>
+                </div>
+            </div>
+
+            <div class="categories">
+                <div class="card">
+                    <span class="card-icon">📚</span>
+                    <h3>Study & Education</h3>
+                    <p>Learning, homework and study guidance.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">💻</span>
+                    <h3>Technology Support</h3>
+                    <p>Help with computers and everyday technology.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">🚀</span>
+                    <h3>Career & Skills</h3>
+                    <p>Explore skills and career opportunities.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">⏰</span>
+                    <h3>Time Management</h3>
+                    <p>Organize tasks and manage your time.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">🌍</span>
+                    <h3>Daily Life Help</h3>
+                    <p>Find practical solutions to daily challenges.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">💡</span>
+                    <h3>General Learning</h3>
+                    <p>Discover new ideas and useful knowledge.</p>
+                </div>
+            </div>
         </section>
 
         <section class="chat">
-    <h2>💬 Ask HelpBridge AI</h2>
-    <button id="clearChatBtn" type="button">Clear Conversation</button>
-    <p>Describe your everyday problem and get helpful guidance.</p>
+            <div class="chat-heading">
+                <div>
+                    <h2>💬 Ask HelpBridge AI</h2>
+                    <p>Your smart assistant is ready to help.</p>
+                </div>
 
-    <div id="chatMessages">
-        <div class="bot-message">
-            Hello! Welcome to HelpBridge AI. How can I help you today?
-        </div>
-    </div>
+                <button id="clearChatBtn" type="button">
+                    Clear Conversation
+                </button>
+            </div>
 
-    <div class="chat-input">
-        <textarea id="userInput" placeholder="Type your problem here..."></textarea>
-        <button id="sendBtn">Send Message</button>
-    </div>
-</section>
-    </main>
+            <div id="chatMessages" aria-live="polite">
+                <div class="bot-message">
+                    Hello! Welcome to HelpBridge AI.
+                    How can I help you today?
+                </div>
+            </div>
 
-    <footer>
-        <p>© 2026 HelpBridge AI | Smart Help for Everyday Life</p>
-    </footer>
+            <div class="chat-input">
+                <textarea
+                    id="userInput"
+                    placeholder="Describe your problem here..."
+                    rows="2"
+                ></textarea>
 
-    <script src="script.js"></script>
+                <button id="sendBtn" type="button">
+                    Send Message ➤
+                </button>
+            </div>
+
+            <p class="privacy-note">
+                Your everyday problem-solving companion.
+            </p>
+        </section>
+        <footer>
+    <p>© 2026 HelpBridge AI | Smart Help for Everyday Life</p>
+    <p class="owner-credit">
+        Created & Developed by <strong>Alishba Imtiaz</strong>
+        <span>Project Owner & Lead Developer</span>
+    </p>
+</footer>
+
+    
+<script src="script.js"></script>
+
 </body>
 </html>
