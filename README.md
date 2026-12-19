@@ -38,6 +38,15 @@ The testing documentation includes:
 **Complete Testing & Screenshots Documentation:**
 
 [View Testing & Screenshots](https://docs.google.com/document/d/1s7oZdmO8JJdTT7yu_Fa97vIjNk39okvd-xLSGkJDTwo/edit?usp=sharing)
+
+## 🏗️ Architecture & Presentation
+
+The HelpBridge AI project includes a high-level system architecture diagram illustrating the interaction between the frontend, backend, Google Gemini API, and local browser storage.
+
+The presentation provides an overview of the project concept, features, technical architecture, implementation, and team contributions.
+
+**Architecture Diagram:** [View Architecture Diagram](https://onedrive.live.com/personal/823d0af7a99f2bd6/_layouts/15/download.aspx?UniqueId=3c347c35%2D102f%2D499a%2Da9f0%2D57c7109b7c1c)
+
 ## 🛠️ Technologies Used
 
 - HTML
