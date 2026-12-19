@@ -22,6 +22,22 @@ HelpBridge AI is an AI-powered web application designed to help users solve ever
 5. Daily Life Help
 6. General Learning
 
+## 🧪 Testing & Screenshots
+
+HelpBridge AI was tested across its six assistance categories and three language modes: English, Roman Urdu, and Urdu Script.
+
+The testing documentation includes:
+
+- Application interface screenshots.
+- English language testing.
+- Roman Urdu language testing.
+- Urdu Script language testing.
+- Category-wise testing.
+- AI response evaluation and observations.
+
+**Complete Testing & Screenshots Documentation:**
+
+[View Testing & Screenshots](https://docs.google.com/document/d/1s7oZdmO8JJdTT7yu_Fa97vIjNk39okvd-xLSGkJDTwo/edit?usp=sharing)
 ## 🛠️ Technologies Used
 
 - HTML
